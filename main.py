@@ -83,6 +83,16 @@ def get_invoices():
         raise HTTPException(status_code=500, detail=f"Error listando facturas: {str(e)}")
 
 
+@app.delete("/invoices")
+def clear_all_invoices():
+    try:
+        # Usamos neq con un UUID falso para borrar todos los registros
+        result = supabase.table("invoices").delete().neq("id", "00000000-0000-0000-0000-000000000000").execute()
+        return {"status": "success", "message": "Registros vaciados"}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Error vaciando registros: {str(e)}")
+
+
 class InvoiceUpdate(BaseModel):
     nombre_razon_social: str | None = None
     ruc: str | None = None
