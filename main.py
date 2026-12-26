@@ -202,5 +202,7 @@ async def sync_email():
 # ---- EJECUTAR SERVIDOR ----
 import uvicorn
 
+import utils.transport
+import utils.session
 if __name__ == "__main__":
     uvicorn.run("main:app", reload=True)
